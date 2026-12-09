@@ -1,7 +1,19 @@
 [build]
   publish = "."
+  # Builds the digital business cards in /card/ from cards/cards.json
+  command = "node scripts/build-cards.mjs"
 
 [[headers]]
   for = "/*.jpg"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/card/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/card/*.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
