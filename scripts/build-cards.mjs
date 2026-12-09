@@ -70,7 +70,7 @@ function page(c) {
   const wa = phone.replace(/^\+/, '');
   const msg = enquiry(c);
   const waLink = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
-  const img = c.photo ? `/cards/photos/${c.photo}` : '/logo.jpg';
+  const img = c.photo ? `/cards/photos/${c.photo}` : '/cards/logo.png';
   const imgAbs = site ? site + img : img;
   const title = `${c.name} · ${g.name}`;
   const sub = c.role ? `${c.role}, ${g.name}` : g.name;
@@ -99,7 +99,7 @@ ${site ? `<meta property="og:url" content="${esc(site)}/card/${esc(c.slug)}/">\n
 <body data-site="${esc(site)}" data-name="${esc(c.name)}">
 <main class="card">
   <header class="top">
-    <div class="pic${c.photo ? ' photo' : ''}"><img src="${esc(img)}" alt="${esc(c.photo ? c.name : g.name + ' logo')}" width="402" height="337"></div>
+    <div class="pic${c.photo ? ' photo' : ''}"><img src="${esc(img)}" alt="${esc(c.photo ? c.name : g.name + ' logo')}" width="480" height="385"></div>
     <h1>${esc(c.name)}</h1>
     <p class="sub">${esc(sub)}</p>
   </header>
@@ -156,7 +156,7 @@ function gone(c) {
 <title>Card no longer available · ${esc(g.name)}</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/cards/card.css"></head>
-<body><main class="card gone"><header class="top"><div class="pic"><img src="/logo.jpg" alt="${esc(g.name)} logo"></div>
+<body><main class="card gone"><header class="top"><div class="pic"><img src="/cards/logo.png" alt="${esc(g.name)} logo"></div>
 <h1>This card is no longer available</h1><p class="sub">You can still reach ${esc(g.name)} directly.</p></header>
 <div class="actions"><a class="btn gold" href="/">Visit our website</a><a class="btn ghost" href="https://wa.me/${esc(g.phone.replace(/^\+/, ''))}">WhatsApp ${esc(g.phoneDisplay)}</a></div></main></body></html>
 `;
