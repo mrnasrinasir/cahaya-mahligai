@@ -20,13 +20,13 @@ const pretty = s => { const d = digits(s); const m = d.match(/^\+65(\d{4})(\d{4}
 function vcard(c, phone) {
   const lines = [
     'BEGIN:VCARD', 'VERSION:3.0',
-    `FN:${vEsc(c.name)}`, `N:;${vEsc(c.name)};;;`,
+    `FN:${vEsc(g.name)}`, `N:;${vEsc(g.name)};;;`,
     `ORG:${vEsc(g.fullName)}`,
     c.role && `TITLE:${vEsc(c.role)}`,
     `TEL;TYPE=CELL:${phone}`,
     c.email && `EMAIL;TYPE=INTERNET:${c.email}`,
     site && `URL:${site}/`,
-    `NOTE:${vEsc('Kompang for weddings and celebrations in Singapore')}`,
+    `NOTE:${vEsc('Kompang for weddings and celebrations in Singapore. Card shared by ' + c.name + '.')}`,
     'END:VCARD'
   ].filter(Boolean);
   return lines.join('\r\n') + '\r\n';
@@ -48,9 +48,28 @@ function manifest(c) {
   }, null, 2);
 }
 
+// Pre-filled WhatsApp enquiry, same fields as the website's enquiry form.
+function enquiry(c) {
+  return [
+    'Hi, I would like to enquire about your kompang services:',
+    '',
+    'Name: ',
+    'Event date: ',
+    'Time: ',
+    'Event type (wedding / corporate / other): ',
+    'Venue / location: ',
+    'Package (one-way / two-way / not sure): ',
+    'Anything else: ',
+    '',
+    `(Referred by ${c.name})`
+  ].join('\n');
+}
+
 function page(c) {
   const phone = digits(c.phone) || g.phone;
   const wa = phone.replace(/^\+/, '');
+  const msg = enquiry(c);
+  const waLink = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
   const img = c.photo ? `/cards/photos/${c.photo}` : '/logo.jpg';
   const imgAbs = site ? site + img : img;
   const title = `${c.name} · ${g.name}`;
@@ -93,10 +112,19 @@ ${site ? `<meta property="og:url" content="${esc(site)}/card/${esc(c.slug)}/">\n
   <div class="actions">
     <button class="btn red" id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share my card</button>
     <a class="btn gold" href="${esc(c.slug)}.vcf" download="${esc(c.slug)}-cahaya-mahligai.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Save contact</a>
+  </div>
+
+  <section class="enq" aria-labelledby="enq-h">
+    <h2 id="enq-h">Enquire on WhatsApp</h2>
+    <p class="hint">This message opens ready to fill in. Just add your details and send.</p>
+    <pre>${esc(msg)}</pre>
     <div class="pair">
-      <a class="btn ghost" href="https://wa.me/${esc(wa)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/></svg>WhatsApp</a>
+      <a class="btn red" href="${esc(waLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/></svg>WhatsApp</a>
       <a class="btn ghost" href="tel:${esc(phone)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
     </div>
+  </section>
+
+  <div class="actions">
     ${c.email ? `<a class="btn ghost" href="mailto:${esc(c.email)}">Email ${esc(c.email)}</a>` : ''}
     <a class="btn ghost" href="/#inquire">Book us for your event</a>
   </div>

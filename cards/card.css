@@ -38,3 +38,7 @@ footer a{color:inherit}
 .close{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:52px;height:52px;border-radius:50%;border:1.5px solid #e7dac2;background:#fff;font-size:30px;line-height:1;cursor:pointer;color:#2a1714}
 .gone .actions{padding-bottom:24px}
 .gone h1{font-size:30px}
+.enq{margin:12px 20px 4px;padding:18px;background:var(--skin);border-radius:22px;border:1.5px solid var(--line)}
+.enq h2{font:400 24px/1.1 Marcellus,Georgia,serif;margin:0 0 4px}
+.enq .hint{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.enq pre{white-space:pre-wrap;font:14px/1.55 Figtree,sans-serif;margin:0 0 14px;padding:12px 14px;background:var(--card);border-radius:14px;border:1px solid var(--line)}

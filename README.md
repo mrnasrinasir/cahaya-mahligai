@@ -7,7 +7,7 @@ Enquiries are collected through Netlify Forms (form name: `enquiry`).
 
 ## Digital business cards
 
-Each committee member has a mobile card at `/card/<name>/` (for example `/card/faiz/`), showing the group logo (or their photo), their name, a QR code that opens the main website, and buttons to share the card, save the contact, WhatsApp, call and book.
+Each committee member has a mobile card at `/card/<name>/` (for example `/card/faiz/`), showing the group logo (or their photo), their name, a QR code that opens the main website, buttons to share the card and save the contact (saved as "Cahaya Mahligai" with the group number), and a WhatsApp enquiry template that opens pre-filled. The template text is in `enquiry()` in `scripts/build-cards.mjs`.
 
 Netlify builds the cards on every deploy with `node scripts/build-cards.mjs`. The generated `card/` folder is not committed.
 
