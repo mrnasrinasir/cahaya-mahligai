@@ -24,3 +24,9 @@
   to = "/card/izzat/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/card/aizat"
+  to = "/card/izzat/"
+  status = 301
+  force = true
