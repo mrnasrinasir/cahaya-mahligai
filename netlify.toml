@@ -17,3 +17,16 @@
   for = "/card/*.vcf"
   [headers.values]
     Content-Type = "text/vcard; charset=utf-8"
+
+# Renamed card: Aizat is now Izzat
+[[redirects]]
+  from = "/card/aizat/*"
+  to = "/card/izzat/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/card/aizat"
+  to = "/card/izzat/"
+  status = 301
+  force = true
